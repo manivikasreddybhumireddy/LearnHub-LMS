@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="LearnHub - Smart Learning Management System"
+    />
+
+    <title>LearnHub | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+
+    <div class="dashboard">
+      <!-- =====================================
+             ADMIN SIDEBAR
+        ====================================== -->
+
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-icon">L</div>
+          <h2>LearnHub</h2>
+        </div>
+
+        <p class="menu-heading">ADMINISTRATION</p>
+
+        <nav class="sidebar-nav">
+          <a href="#overview" class="nav-link active">
+            <span>▦</span>
+            <span>Overview</span>
+          </a>
+
+          <a href="#students" class="nav-link">
+            <span>♙</span>
+            <span>Students</span>
+          </a>
+
+          <a href="#courses" class="nav-link">
+            <span>▣</span>
+            <span>Courses</span>
+          </a>
+
+          <a href="#assignments" class="nav-link">
+            <span>▤</span>
+            <span>Assignments</span>
+          </a>
+
+          <a href="#attendance" class="nav-link">
+            <span>◷</span>
+            <span>Attendance</span>
+          </a>
+
+          <a href="#classes" class="nav-link">
+            <span>▦</span>
+            <span>Classes</span>
+          </a>
+
+          <a href="#announcements" class="nav-link">
+            <span>▧</span>
+            <span>Announcements</span>
+          </a>
+
+          <a href="#analytics" class="nav-link">
+            <span>▥</span>
+            <span>Analytics</span>
+          </a>
+
+          <a href="#settings" class="nav-link">
+            <span>⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button onclick="logoutUser()" class="admin-logout">↪ Logout</button>
+        </div>
+      </aside>
+
+      <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+      <main class="main-content">
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+          <div class="topbar-left">
+            <label for="menu-toggle" class="hamburger">☰</label>
+
+            <div>
+              <p class="breadcrumb">Pages / <strong>Admin Overview</strong></p>
+
+              <h2>Admin Dashboard</h2>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="search-box">
+              <span>⌕</span>
+
+              <input
+                type="search"
+                id="courseSearchInput"
+                placeholder="Search courses..."
+                aria-label="Search courses"
+              />
+            </div>
+
+            <button
+              class="icon-button"
+              type="button"
+              id="adminHelpButton"
+              aria-label="Help"
+            >
+              ⓘ
+            </button>
+
+            <!-- NOTIFICATION BELL -->
+            <button
+              class="notification-button"
+              type="button"
+              aria-label="Notifications"
+            >
+              <i class="fas fa-bell"></i>
+            </button>
+
+            <!-- ADMIN PROFILE MENU -->
+            <div class="profile-menu" id="profileMenu">
+              <button type="button" class="profile-trigger" id="profileTrigger">
+                <div class="profile-avatar">AD</div>
+
+                <div class="profile-details">
+                  <h4 id="topProfileName">Administrator</h4>
+                  <p>Admin Account</p>
+                </div>
+
+                <span class="profile-arrow">⌄</span>
+              </button>
+
+              <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-dropdown-header">
+                  <div class="profile-avatar">AD</div>
+                  <div>
+                    <h4 id="dropdownProfileName">Administrator</h4>
+                    <p>Administrator Account</p>
+                  </div>
+                </div>
+
+                <div class="profile-dropdown-divider"></div>
+
+                <a href="#settings" class="profile-dropdown-link">
+                  <span>⚙</span> Account Settings
+                </a>
+
+                <button
+                  type="button"
+                  class="profile-logout"
+                  onclick="logoutUser()"
+                >
+                  <span>↪</span> Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- =====================================
+                 ADMIN WELCOME SECTION
+            ====================================== -->
+
+        <section class="welcome-section" id="overview">
+          <div>
+            <p class="welcome-label">LEARNHUB ADMINISTRATION</p>
+
+            <h1 id="adminWelcomeName">Welcome, Administrator! 👋</h1>
+
+            <p class="welcome-description">
+              Manage your students, courses, academic activities and overall
+              learning platform from one place.
+            </p>
+          </div>
+        </section>
+
+        <!-- =====================================
+                 ADMIN STATISTICS
+            ====================================== -->
+
+        <section class="stats-grid">
+          <article class="stat-card interactive-stat" data-stat="students">
+            <div class="stat-top">
+              <span>Total Students</span>
+              <div class="stat-icon purple">♙</div>
+            </div>
+
+            <h2 id="totalStudents">0</h2>
+
+            <p class="positive">Registered students</p>
+          </article>
+
+          <article class="stat-card interactive-stat" data-stat="courses">
+            <div class="stat-top">
+              <span>Total Courses</span>
+              <div class="stat-icon green">▣</div>
+            </div>
+
+            <h2 id="totalCourses">0</h2>
+
+            <p class="positive">Available courses</p>
+          </article>
+
+          <article class="stat-card interactive-stat" data-stat="assignments">
+            <div class="stat-top">
+              <span>Total Assignments</span>
+              <div class="stat-icon orange">▤</div>
+            </div>
+
+            <h2 id="totalAssignments">0</h2>
+
+            <p class="positive">Created assignments</p>
+          </article>
+
+          <article class="stat-card interactive-stat" data-stat="classes">
+            <div class="stat-top">
+              <span>Upcoming Classes</span>
+              <div class="stat-icon blue">◷</div>
+            </div>
+
+            <h2 id="upcomingClasses">0</h2>
+
+            <p class="positive">Scheduled classes</p>
+          </article>
+        </section>
+
+        <!-- =====================================
+                 ADMIN ANALYTICS
+            ====================================== -->
+
+        <section class="analytics-grid" id="analytics">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Platform Learning Activity</h3>
+
+                <p>Weekly learning activity across the platform</p>
+              </div>
+
+              <span>This Week</span>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="learningActivityChart"></canvas>
+            </div>
+          </div>
+
+          <div class="panel weekly-goal">
+            <div class="panel-header">
+              <div>
+                <h3>Student Performance</h3>
+
+                <p>Overall academic performance</p>
+              </div>
+            </div>
+
+            <h2 id="averageScore">0%</h2>
+
+            <div class="goal-progress">
+              <div class="goal-progress-bar"></div>
+            </div>
+
+            <p>Average student academic score</p>
+          </div>
+        </section>
+
+        <!-- =====================================
+                 COURSE MANAGEMENT
+            ====================================== -->
+
+        <section class="panel courses-panel" id="courses">
+          <div class="panel-header">
+            <div>
+              <h3>Course Management</h3>
+
+              <p>Create, update and manage learning programs</p>
+            </div>
+
+            <div class="course-controls">
+              <select
+                id="categoryFilter"
+                aria-label="Filter courses by category"
+              >
+                <option value="All">All Categories</option>
+              </select>
+
+              <span class="course-count" id="courseCount"> 0 Courses </span>
+            </div>
+          </div>
+
+          <div class="courses-grid" id="coursesGrid">
+            <div class="empty-message">
+              <h3>Loading courses...</h3>
+              <p>Course information will appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================
+                 STUDENT MANAGEMENT
+            ====================================== -->
+
+        <section class="panel student-panel" id="students">
+          <div class="panel-header">
+            <div>
+              <h3>Student Management</h3>
+
+              <p>Manage student registrations and academic performance</p>
+            </div>
+
+            <div
+              class="student-header-actions"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+              "
+            >
+              <span class="course-count" id="studentCount"> 0 Students </span>
+            </div>
+          </div>
+
+          <div class="student-controls">
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="Search students by name or email..."
+            />
+
+            <select id="studentStatusFilter">
+              <option value="All">All Students</option>
+
+              <option value="Active">Active</option>
+
+              <option value="Needs Attention">Needs Attention</option>
+            </select>
+          </div>
+
+          <div class="student-table-wrapper">
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Department</th>
+                  <th>Attendance</th>
+                  <th>Performance</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =====================================
+             ADD STUDENT ACCOUNT MODAL
+        ====================================== -->
+
+        <div class="modal-overlay" id="addStudentModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Create Student Account</h3>
+              <button
+                type="button"
+                id="closeAddStudentModal"
+                aria-label="Close"
+              >
+                &times;
+              </button>
+            </div>
+
+            <form id="addStudentForm">
+              <div class="form-group">
+                <label for="newStudentName">Full Name</label>
+                <input
+                  type="text"
+                  id="newStudentName"
+                  placeholder="Enter student's full name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="newStudentUsername">Username</label>
+                <input
+                  type="text"
+                  id="newStudentUsername"
+                  placeholder="Create a username for login"
+                  autocomplete="off"
+                  minlength="3"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="newStudentPassword">Initial Password</label>
+                <input
+                  type="password"
+                  id="newStudentPassword"
+                  placeholder="Create an initial password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="newStudentEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="newStudentEmail"
+                  placeholder="Enter student's email address"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="newStudentCourse">Assign Course</label>
+                <select id="newStudentCourse" required>
+                  <option value="">Select a course</option>
+                </select>
+              </div>
+
+              <div class="modal-actions">
+                <button
+                  type="button"
+                  class="secondary-btn"
+                  id="cancelAddStudent"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="primary-btn"
+                  id="createStudentAccountBtn"
+                >
+                  Create Student
+                </button>
+              </div>
+
+              <p
+                id="addStudentMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- =====================================
+                 BOTTOM ADMIN SECTIONS
+            ====================================== -->
+
+        <section class="bottom-grid">
+          <!-- SCHEDULED CLASSES -->
+
+          <!-- =====================================
+     CLASS MANAGEMENT
+====================================== -->
+
+          <article class="panel class-panel" id="classes">
+            <div class="panel-header">
+              <div>
+                <h3>Class Management</h3>
+                <p>Manage and monitor all learning sessions</p>
+              </div>
+
+              <button class="primary-btn" onclick="openClassModal()">
+                + Schedule Class
+              </button>
+            </div>
+
+            <!-- CLASS STATISTICS -->
+            <div class="class-summary-grid">
+              <div class="class-summary-card">
+                <span>Total Classes</span>
+                <h2 id="totalClassCount">0</h2>
+              </div>
+
+              <div class="class-summary-card">
+                <span>Upcoming Classes</span>
+                <h2 id="upcomingClassCount">0</h2>
+              </div>
+
+              <div class="class-summary-card">
+                <span>Completed Classes</span>
+                <h2 id="completedClassCount">0</h2>
+              </div>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="class-controls">
+              <input
+                type="text"
+                id="classSearch"
+                placeholder="Search classes..."
+                oninput="filterClasses()"
+              />
+
+              <select id="classFilter" onchange="filterClasses()">
+                <option value="all">All Classes</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <!-- CLASS TABLE -->
+            <div class="table-container">
+              <table class="management-table">
+                <thead>
+                  <tr>
+                    <th>Class Name</th>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="classTableBody">
+                  <!-- JavaScript displays classes here -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- =====================================
+     ADD / EDIT CLASS MODAL
+====================================== -->
+
+          <div class="modal-overlay" id="classModal">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3 id="classModalTitle">Schedule New Class</h3>
+
+                <button type="button" onclick="closeClassModal()">
+                  &times;
+                </button>
+              </div>
+
+              <form id="classForm">
+                <input type="hidden" id="classId" />
+
+                <div class="form-group">
+                  <label>Class Name</label>
+                  <input
+                    type="text"
+                    id="classTitle"
+                    placeholder="Enter class name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Select Course</label>
+                  <select id="classCourse" required>
+                    <option value="">Select Course</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Instructor</label>
+                  <input
+                    type="text"
+                    id="classInstructor"
+                    placeholder="Enter instructor name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Class Date</label>
+                  <input type="date" id="classDate" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Start Time</label>
+                  <input type="time" id="classStartTime" required />
+                </div>
+
+                <div class="form-group">
+                  <label>End Time</label>
+                  <input type="time" id="classEndTime" required />
+                </div>
+
+                <div class="modal-actions">
+                  <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeClassModal()"
+                  >
+                    Cancel
+                  </button>
+
+                  <button type="submit" class="primary-btn">Save Class</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- =====================================
+     ASSIGNMENT MANAGEMENT
+====================================== -->
+
+          <article class="panel assignment-panel" id="assignments">
+            <div class="panel-header">
+              <div>
+                <h3>Assignment Management</h3>
+                <p>Manage assignments, submissions and deadlines</p>
+              </div>
+
+              <button class="primary-btn" onclick="openAssignmentModal()">
+                + Add Assignment
+              </button>
+            </div>
+
+            <!-- ASSIGNMENT STATISTICS -->
+
+            <div class="assignment-summary-grid">
+              <div class="assignment-summary-card">
+                <span>Total Assignments</span>
+                <h2 id="assignmentTotalCount">0</h2>
+              </div>
+
+              <div class="assignment-summary-card">
+                <span>Pending</span>
+                <h2 id="assignmentPendingCount">0</h2>
+              </div>
+
+              <div class="assignment-summary-card">
+                <span>Submitted</span>
+                <h2 id="assignmentSubmittedCount">0</h2>
+              </div>
+
+              <div class="assignment-summary-card">
+                <span>Overdue</span>
+                <h2 id="assignmentOverdueCount">0</h2>
+              </div>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+
+            <div class="assignment-controls">
+              <input
+                type="text"
+                id="assignmentSearch"
+                placeholder="Search assignments..."
+                oninput="filterAssignments()"
+              />
+
+              <select
+                id="assignmentStatusFilter"
+                onchange="filterAssignments()"
+              >
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Completed">Completed</option>
+              </select>
+
+              <select
+                id="assignmentPriorityFilter"
+                onchange="filterAssignments()"
+              >
+                <option value="all">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <!-- ASSIGNMENT TABLE -->
+
+            <div class="table-container">
+              <table class="management-table">
+                <thead>
+                  <tr>
+                    <th>Assignment</th>
+                    <th>Course</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Marks</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="assignmentTableBody">
+                  <!-- JavaScript displays assignments here -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- =====================================
+     ADD / EDIT ASSIGNMENT MODAL
+====================================== -->
+
+          <div class="modal-overlay" id="assignmentModal">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3 id="assignmentModalTitle">Add Assignment</h3>
+
+                <button type="button" onclick="closeAssignmentModal()">
+                  &times;
+                </button>
+              </div>
+
+              <form id="assignmentForm">
+                <input type="hidden" id="assignmentId" />
+
+                <div class="form-group">
+                  <label>Assignment Name</label>
+                  <input
+                    type="text"
+                    id="assignmentTitle"
+                    placeholder="Enter assignment name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Select Course</label>
+                  <select id="assignmentCourse" required>
+                    <option value="">Select Course</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Due Date</label>
+                  <input type="date" id="assignmentDueDate" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Priority</label>
+                  <select id="assignmentPriority" required>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Status</label>
+                  <select id="assignmentStatus" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Marks</label>
+                  <input
+                    type="number"
+                    id="assignmentMarks"
+                    placeholder="Enter marks (optional)"
+                    min="0"
+                    max="100"
+                  />
+                </div>
+
+                <div class="modal-actions">
+                  <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeAssignmentModal()"
+                  >
+                    Cancel
+                  </button>
+
+                  <button type="submit" class="primary-btn">
+                    Save Assignment
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================
+     ATTENDANCE MANAGEMENT
+====================================== -->
+
+        <section class="panel attendance-panel" id="attendance">
+          <div class="panel-header">
+            <div>
+              <h3>Attendance Management</h3>
+              <p>Monitor student attendance and participation</p>
+            </div>
+
+            <span class="course-count" id="attendanceRecordCount">
+              0 Records
+            </span>
+          </div>
+
+          <!-- ATTENDANCE SUMMARY -->
+
+          <div class="attendance-summary">
+            <div class="attendance-summary-card">
+              <span>Total Records</span>
+              <h2 id="attendanceTotalRecords">0</h2>
+            </div>
+
+            <div class="attendance-summary-card">
+              <span>Average Attendance</span>
+              <h2 id="averageAttendance">0%</h2>
+            </div>
+
+            <div class="attendance-summary-card">
+              <span>Good Attendance</span>
+              <h2 id="goodAttendanceCount">0</h2>
+            </div>
+
+            <div class="attendance-summary-card">
+              <span>Needs Attention</span>
+              <h2 id="lowAttendanceCount">0</h2>
+            </div>
+          </div>
+
+          <!-- ATTENDANCE FILTER -->
+
+          <div class="student-controls attendance-controls">
+            <input
+              type="text"
+              id="attendanceSearch"
+              placeholder="Search student or course..."
+              aria-label="Search attendance records"
+            />
+
+            <select id="attendanceFilter">
+              <option value="All">All Attendance</option>
+              <option value="Good">Good Attendance</option>
+              <option value="Low">Low Attendance</option>
+            </select>
+          </div>
+
+          <!-- ATTENDANCE TABLE -->
+
+          <div class="student-table-wrapper">
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Course</th>
+                  <th>Total Classes</th>
+                  <th>Attended</th>
+                  <th>Attendance</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="attendanceTableBody">
+                <tr>
+                  <td colspan="6">Loading attendance records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =====================================
+     ANNOUNCEMENTS MANAGEMENT
+====================================== -->
+
+        <section class="panel announcement-panel" id="announcements">
+          <div class="panel-header">
+            <div>
+              <h3>Announcements Management</h3>
+              <p>Share important updates with students</p>
+            </div>
+
+            <button class="primary-btn" onclick="openAnnouncementModal()">
+              + New Announcement
+            </button>
+          </div>
+
+          <!-- STATISTICS -->
+
+          <div class="announcement-summary-grid">
+            <div class="announcement-summary-card">
+              <span>Total Announcements</span>
+              <h2 id="announcementTotalCount">0</h2>
+            </div>
+
+            <div class="announcement-summary-card">
+              <span>Academic</span>
+              <h2 id="announcementAcademicCount">0</h2>
+            </div>
+
+            <div class="announcement-summary-card">
+              <span>Reminders</span>
+              <h2 id="announcementReminderCount">0</h2>
+            </div>
+
+            <div class="announcement-summary-card">
+              <span>Assessments</span>
+              <h2 id="announcementAssessmentCount">0</h2>
+            </div>
+          </div>
+
+          <!-- SEARCH AND FILTER -->
+
+          <div class="announcement-controls">
+            <input
+              type="text"
+              id="announcementSearch"
+              placeholder="Search announcements..."
+              oninput="filterAnnouncements()"
+            />
+
+            <select
+              id="announcementTypeFilter"
+              onchange="filterAnnouncements()"
+            >
+              <option value="all">All Categories</option>
+              <option value="Academic">Academic</option>
+              <option value="Reminder">Reminder</option>
+              <option value="Assessment">Assessment</option>
+            </select>
+          </div>
+
+          <!-- ANNOUNCEMENT LIST -->
+
+          <div class="announcement-list" id="announcementList">
+            <!-- JavaScript displays announcements here -->
+          </div>
+        </section>
+
+        <!-- =====================================
+     ANNOUNCEMENT MODAL
+====================================== -->
+
+        <div class="modal-overlay" id="announcementModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="announcementModalTitle">New Announcement</h3>
+
+              <button type="button" onclick="closeAnnouncementModal()">
+                &times;
+              </button>
+            </div>
+
+            <form id="announcementForm">
+              <input type="hidden" id="announcementId" />
+
+              <div class="form-group">
+                <label>Announcement Title</label>
+
+                <input
+                  type="text"
+                  id="announcementTitle"
+                  placeholder="Enter announcement title"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Message</label>
+
+                <textarea
+                  id="announcementMessage"
+                  rows="4"
+                  placeholder="Write your announcement..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Category</label>
+
+                <select id="announcementType" required>
+                  <option value="Academic">Academic</option>
+                  <option value="Reminder">Reminder</option>
+                  <option value="Assessment">Assessment</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Announcement Date</label>
+
+                <input type="date" id="announcementDate" required />
+              </div>
+
+              <div class="modal-actions">
+                <button
+                  type="button"
+                  class="secondary-btn"
+                  onclick="closeAnnouncementModal()"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                  Publish Announcement
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- =====================================
+     SETTINGS MANAGEMENT
+====================================== -->
+
+        <section class="panel settings-panel" id="settings">
+          <div class="section-heading">
+            <div>
+              <h2>Settings</h2>
+              <p>Manage your account and dashboard preferences.</p>
+            </div>
+          </div>
+
+          <!-- PROFILE SETTINGS -->
+
+          <div class="settings-card">
+            <div class="settings-card-heading">
+              <h3>Profile Information</h3>
+              <p>Update your administrator details.</p>
+            </div>
+
+            <form id="profileSettingsForm">
+              <div class="settings-form-grid">
+                <div class="form-group">
+                  <label for="adminName">Full Name</label>
+                  <input
+                    type="text"
+                    id="adminName"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="adminEmail">Email Address</label>
+                  <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter your email"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="adminRole">Role</label>
+                  <input
+                    type="text"
+                    id="adminRole"
+                    value="Administrator"
+                    readonly
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="adminDepartment">Department</label>
+                  <input
+                    type="text"
+                    id="adminDepartment"
+                    placeholder="Enter department"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="settings-save-btn">
+                Save Profile
+              </button>
+            </form>
+          </div>
+
+          <!-- NOTIFICATION SETTINGS -->
+
+          <div class="settings-card">
+            <div class="settings-card-heading">
+              <h3>Notification Preferences</h3>
+              <p>Choose which notifications you want to receive.</p>
+            </div>
+
+            <div class="settings-option">
+              <div>
+                <h4>Assignment Notifications</h4>
+                <p>Receive updates about assignments.</p>
+              </div>
+
+              <input type="checkbox" id="assignmentNotifications" />
+            </div>
+
+            <div class="settings-option">
+              <div>
+                <h4>Class Notifications</h4>
+                <p>Receive reminders about scheduled classes.</p>
+              </div>
+
+              <input type="checkbox" id="classNotifications" />
+            </div>
+
+            <div class="settings-option">
+              <div>
+                <h4>Student Notifications</h4>
+                <p>Receive updates about student activities.</p>
+              </div>
+
+              <input type="checkbox" id="studentNotifications" />
+            </div>
+          </div>
+
+          <!-- DASHBOARD SETTINGS -->
+
+          <div class="settings-card">
+            <div class="settings-card-heading">
+              <h3>Dashboard Preferences</h3>
+              <p>Customize your dashboard experience.</p>
+            </div>
+
+            <div class="settings-option">
+              <div>
+                <h4>Show Welcome Message</h4>
+                <p>Display the welcome message on the dashboard.</p>
+              </div>
+
+              <input type="checkbox" id="welcomeMessage" />
+            </div>
+
+            <div class="settings-option">
+              <div>
+                <h4>Show Analytics</h4>
+                <p>Display learning analytics on the dashboard.</p>
+              </div>
+
+              <input type="checkbox" id="showAnalytics" />
+            </div>
+
+            <button
+              type="button"
+              class="settings-save-btn"
+              id="savePreferencesBtn"
+            >
+              Save Preferences
+            </button>
+          </div>
+
+          <!-- SETTINGS ACTIONS -->
+
+          <div class="settings-card settings-actions">
+            <div class="settings-card-heading">
+              <h3>System Actions</h3>
+              <p>Manage your saved settings.</p>
+            </div>
+
+            <button
+              type="button"
+              class="settings-reset-btn"
+              id="resetSettingsBtn"
+            >
+              Reset Settings
+            </button>
+
+            <p class="settings-note">
+              Your preferences are stored locally in this browser.
+            </p>
+          </div>
+        </section>
+
+        <!-- =====================================
+                 FOOTER
+            ====================================== -->
+
+        <footer>
+          <p>© 2026 LearnHub. All rights reserved.</p>
+
+          <p>Smart learning starts here ✦</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+    <script src="jsFiles/auth.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="jsFiles/data.js"></script>
+
+    <script src="jsFiles/app.js"></script>
+
+    <!-- Firebase-based student account creation -->
+    <script type="module" src="jsFiles/admin-student-auth.js"></script>
+
+    <button type="button" id="openAddStudentModal" style="display: none">
+      Open Student Form
+    </button>
+  </body>
+</html>

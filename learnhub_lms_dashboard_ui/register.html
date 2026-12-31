@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>LearnHub | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7f6f2;
+        padding: 25px;
+      }
+
+      .register-container {
+        width: 100%;
+        max-width: 460px;
+        background: white;
+        padding: 42px;
+        border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(32, 29, 50, 0.08);
+      }
+
+      .logo {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        color: #6e58c8;
+        margin-bottom: 12px;
+      }
+
+      .heading {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .heading h1 {
+        color: #202033;
+        font-size: 25px;
+        margin-bottom: 9px;
+      }
+
+      .heading p {
+        color: #73798b;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #303044;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #e4e2eb;
+        border-radius: 9px;
+        outline: none;
+        font-size: 14px;
+        font-family: inherit;
+        transition: 0.3s;
+      }
+
+      .form-group input:focus {
+        border-color: #6e58c8;
+        box-shadow: 0 0 0 3px rgba(110, 88, 200, 0.1);
+      }
+
+      .register-btn {
+        width: 100%;
+        padding: 14px;
+        background: #6e58c8;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 5px;
+        transition: 0.3s;
+      }
+
+      .register-btn:hover {
+        background: #5542a5;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 23px 0;
+        color: #999;
+        font-size: 12px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e9e7ee;
+      }
+
+      .google-btn {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #e4e2eb;
+        background: white;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        color: #303044;
+        transition: 0.3s;
+      }
+
+      .google-btn:hover {
+        background: #f8f7fb;
+        border-color: #6e58c8;
+      }
+
+      .message {
+        display: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 17px;
+        line-height: 1.5;
+      }
+
+      .message.success {
+        display: block;
+        background: #e9f8f0;
+        color: #167447;
+      }
+
+      .message.error {
+        display: block;
+        background: #fff0f0;
+        color: #c03939;
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 25px;
+        color: #73798b;
+        font-size: 13px;
+      }
+
+      .login-link a {
+        color: #6e58c8;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      @media (max-width: 480px) {
+        .register-container {
+          padding: 28px 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="register-container">
+      <div class="logo">LearnHub</div>
+
+      <div class="heading">
+        <h1>Create Your Account</h1>
+        <p>Join LearnHub and start your learning journey.</p>
+      </div>
+
+      <div id="registerMessage" class="message"></div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Gmail Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Minimum 8 characters"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="register-btn" id="registerButton">
+          Create Account
+        </button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <button type="button" class="google-btn" id="googleRegister">
+        Continue with Google
+      </button>
+
+      <div class="login-link">
+        Already have an account?
+        <a href="index.html">Login</a>
+      </div>
+    </div>
+
+    <script type="module" src="jsFiles/register.js"></script>
+  </body>
+</html>

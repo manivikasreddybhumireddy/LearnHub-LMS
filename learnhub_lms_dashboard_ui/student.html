@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>LearnHub | Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="student-body">
+    <div class="student-layout">
+      <!-- SIDEBAR -->
+
+      <aside class="student-sidebar">
+        <div class="student-brand">
+          <div class="login-logo">L</div>
+          <h2>LearnHub</h2>
+        </div>
+
+        <p class="student-menu-heading">STUDENT MENU</p>
+
+        <nav class="student-navigation">
+          <a href="#overview" class="student-nav-link active"> ▦ Overview </a>
+
+          <a href="#myCourses" class="student-nav-link"> ▣ My Courses </a>
+
+          <a href="#assignments" class="student-nav-link"> ▤ Assignments </a>
+
+          <a href="#attendance" class="student-nav-link"> ◷ Attendance </a>
+
+          <a href="#learningProgress" class="student-nav-link">
+            ◷ Learning Progress
+          </a>
+
+          <a href="#classes" class="student-nav-link"> ▣ Upcoming Classes </a>
+
+          <a href="#announcements" class="student-nav-link">
+            ▧ Announcements
+          </a>
+        </nav>
+
+        <button class="student-logout" onclick="logoutUser()">↪ Logout</button>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+
+      <main class="student-main">
+        <!-- TOPBAR -->
+
+        <header class="student-topbar">
+          <div>
+            <h2>Student Dashboard</h2>
+            <p>Your personal learning space</p>
+          </div>
+
+          <div class="student-user-info">
+            <div class="student-avatar">M</div>
+
+            <div>
+              <strong id="studentName">Student</strong>
+              <p>Student Account</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="student-welcome">
+          <p>WELCOME BACK!</p>
+
+          <h1>Hello, <span id="welcomeName">Student</span> 👋</h1>
+
+          <p>Continue your learning journey and keep improving your skills.</p>
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="student-stats">
+          <div class="student-stat-card">
+            <p>Enrolled Courses</p>
+            <h2 id="myCourseCount">0</h2>
+          </div>
+
+          <div class="student-stat-card">
+            <p>Completed Courses</p>
+            <h2 id="myCompletedCount">0</h2>
+          </div>
+
+          <div class="student-stat-card">
+            <p>Attendance</p>
+            <h2 id="myAttendance">0%</h2>
+          </div>
+
+          <div class="student-stat-card">
+            <p>Average Score</p>
+            <h2 id="myAverageScore">0%</h2>
+          </div>
+        </section>
+
+        <!-- MY COURSES -->
+
+        <section id="myCourses" class="student-section">
+          <div class="student-section-heading">
+            <h2>My Courses</h2>
+            <span>View your enrolled courses</span>
+          </div>
+
+          <div id="studentCoursesGrid" class="student-courses-grid"></div>
+        </section>
+
+        <!-- ASSIGNMENTS -->
+
+        <section id="assignments" class="student-section">
+          <div class="student-section-heading">
+            <h2>My Assignments</h2>
+            <span>Check your assignment status</span>
+          </div>
+
+          <div id="studentAssignments" class="student-table-container"></div>
+        </section>
+
+        <!-- ATTENDANCE HISTORY -->
+        <section id="attendance" class="student-section">
+          <div class="student-section-heading">
+            <div>
+              <h2>My Attendance</h2>
+              <span>Track your attendance and course-wise performance</span>
+            </div>
+          </div>
+
+          <!-- ATTENDANCE SUMMARY -->
+          <div class="student-attendance-summary">
+            <div class="student-attendance-main-card">
+              <div>
+                <span>OVERALL ATTENDANCE</span>
+                <h2 id="attendanceSummary">0%</h2>
+                <p>Your overall attendance performance</p>
+              </div>
+
+              <div class="student-attendance-circle">
+                <span id="attendanceCircleValue">0%</span>
+              </div>
+            </div>
+
+            <div class="student-attendance-stat-card">
+              <span>Total Classes</span>
+              <h2 id="studentTotalClasses">0</h2>
+              <p>Classes conducted</p>
+            </div>
+
+            <div class="student-attendance-stat-card">
+              <span>Classes Attended</span>
+              <h2 id="studentAttendedClasses">0</h2>
+              <p>Successfully attended</p>
+            </div>
+
+            <div class="student-attendance-stat-card">
+              <span>Classes Missed</span>
+              <h2 id="studentMissedClasses">0</h2>
+              <p>Classes not attended</p>
+            </div>
+          </div>
+
+          <!-- COURSE WISE ATTENDANCE -->
+          <div class="student-attendance-history-card">
+            <div class="student-attendance-history-heading">
+              <div>
+                <h3>Course-wise Attendance</h3>
+                <p>Check your attendance in each enrolled course</p>
+              </div>
+            </div>
+
+            <div id="studentAttendanceHistory"></div>
+          </div>
+        </section>
+
+        <!-- LEARNING PROGRESS -->
+        <section id="learningProgress" class="student-section">
+          <div class="student-section-heading">
+            <div>
+              <h2>Learning Progress</h2>
+              <span>Monitor your weekly learning activity</span>
+            </div>
+          </div>
+
+          <div class="student-progress-dashboard">
+            <!-- WEEKLY STUDY CHART -->
+            <div class="student-progress-chart-card">
+              <div class="student-progress-card-heading">
+                <div>
+                  <h3>Weekly Study Activity</h3>
+                  <p>Your study hours throughout the week</p>
+                </div>
+
+                <span class="student-chart-badge">This Week</span>
+              </div>
+
+              <div class="student-chart-wrapper">
+                <canvas id="studentWeeklyChart"></canvas>
+              </div>
+            </div>
+
+            <!-- COURSE COMPLETION -->
+            <div class="student-progress-chart-card">
+              <div class="student-progress-card-heading">
+                <div>
+                  <h3>Course Completion</h3>
+                  <p>Your overall course progress</p>
+                </div>
+              </div>
+
+              <div class="student-completion-chart-wrapper">
+                <canvas id="studentCompletionChart"></canvas>
+              </div>
+
+              <div id="studentCourseProgressList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLASSES -->
+
+        <section id="classes" class="student-section">
+          <div class="student-section-heading">
+            <h2>Upcoming Classes</h2>
+          </div>
+
+          <div id="studentClasses" class="student-list-container"></div>
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section id="announcements" class="student-section">
+          <div class="student-section-heading">
+            <h2>Announcements</h2>
+          </div>
+
+          <div id="studentAnnouncements" class="student-list-container"></div>
+        </section>
+
+        <footer class="student-footer">
+          © 2026 LearnHub. All rights reserved.
+        </footer>
+      </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="jsFiles/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="jsFiles/data.js"></script>
+    <script src="jsFiles/student.js"></script>
+
+    <script>
+      function resetStudentPageScroll() {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+
+      window.addEventListener("pageshow", function () {
+        resetStudentPageScroll();
+
+        requestAnimationFrame(function () {
+          resetStudentPageScroll();
+
+          setTimeout(resetStudentPageScroll, 100);
+        });
+      });
+    </script>
+  </body>
+</html>
